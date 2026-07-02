@@ -73,6 +73,7 @@ import {
   enableSrcObject,
   enableTrustedTypesIntegration,
   enableViewTransition,
+  enableViewTransitionParentEnterExit,
 } from 'shared/ReactFeatureFlags';
 import {
   mediaEventTypes,
@@ -241,8 +242,9 @@ function hasViewTransition(htmlElement: HTMLElement): boolean {
     htmlElement.getAttribute('vt-exit') ||
     htmlElement.getAttribute('vt-enter') ||
     htmlElement.getAttribute('vt-update') ||
-    htmlElement.getAttribute('vt-parent-enter') ||
-    htmlElement.getAttribute('vt-parent-exit')
+    (enableViewTransitionParentEnterExit &&
+      (htmlElement.getAttribute('vt-parent-enter') ||
+        htmlElement.getAttribute('vt-parent-exit')))
   );
 }
 
